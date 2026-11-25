@@ -9,11 +9,11 @@ sudo useradd -m void-xfce && echo 'void-xfce:123' | chpasswd && echo 'void-xfce 
 
 # Setup VNC server
 # Create VNC configuration directory
-mkdir -p /home/void-xfce/.vnc
+mkdir -p /home/void-xfce/.config/tigervnc
 
 # Create VNC password file (default 1234567890)
-printf "1234567890" | vncpasswd -f > /home/void-xfce/.vnc/passwd
-chmod 600 /home/void-xfce/.vnc/passwd
+printf "1234567890" | vncpasswd -f > /home/void-xfce/.config/tigervnc/passwd
+chmod 600 /home/void-xfce/.config/tigervnc/passwd
 
 # Create script for starting VNC server
 echo "#!/bin/sh
@@ -22,7 +22,7 @@ export HOME=/home/void-xfce
 export DISPLAY=:0
 export PULSE_SERVER=127.0.0.1
 dbus-launch --exit-with-session startxfce4 &
-Xvnc -rfbauth  /home/void-xfce/.vnc/passwd -localhost no :0 &
+Xvnc -rfbauth  /home/void-xfce/.config/tigervnc/passwd -localhost no :0 &
 echo 'VNC server address: 127.0.0.1:5900 Password: 1234567890'" > /usr/local/bin/startvnc
 
 # Create script for stopping VNC server
@@ -47,4 +47,4 @@ chmod +x startvnc
 chmod +x stopvnc
 chmod +x restartvnc
 cd
-chmod +x /home/void-xfce/.vnc/xstartup
+chmod +x /home/void-xfce/.config/tigervnc/xstartup

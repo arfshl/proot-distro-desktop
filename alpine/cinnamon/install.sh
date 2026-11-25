@@ -9,11 +9,11 @@ sudo adduser --disabled-password --gecos "alpine-cinnamon" alpine-cinnamon && ec
 
 # Setup VNC server
 # Create VNC configuration directory
-mkdir -p /home/alpine-cinnamon/.vnc
+mkdir -p /home/alpine-cinnamon/.config/tigervnc
 
 # Create VNC password file (default 1234567890)
-printf "1234567890" | vncpasswd -f > /home/alpine-cinnamon/.vnc/passwd
-chmod 600 /home/alpine-cinnamon/.vnc/passwd
+printf "1234567890" | vncpasswd -f > /home/alpine-cinnamon/.config/tigervnc/passwd
+chmod 600 /home/alpine-cinnamon/.config/tigervnc/passwd
 
 # Create script for starting VNC server
 echo "#!/bin/sh
@@ -22,7 +22,7 @@ export HOME=/home/alpine-cinnamon
 export DISPLAY=:0
 export PULSE_SERVER=127.0.0.1
 dbus-launch --exit-with-session cinnamon-session &
-Xvnc -rfbauth /home/alpine-cinnamon/.vnc/passwd -localhost no :0 &
+Xvnc -rfbauth /home/alpine-cinnamon/.config/tigervnc/passwd -localhost no :0 &
 echo 'VNC server address: 127.0.0.1:5900 Password: 1234567890'" > /usr/local/bin/startvnc
 
 # Create script for stopping VNC server
@@ -43,4 +43,4 @@ chmod +x startvnc
 chmod +x stopvnc
 chmod +x restartvnc
 cd
-chmod +x /home/alpine-cinnamon/.vnc/xstartup
+chmod +x /home/alpine-cinnamon/.config/tigervnc/xstartup

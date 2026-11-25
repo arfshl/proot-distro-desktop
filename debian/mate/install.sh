@@ -24,18 +24,18 @@ sudo adduser --disabled-password --gecos "debian-mate" debian-mate && echo 'debi
 
 # Setup VNC server
 # Create VNC configuration directory
-mkdir -p /home/debian-mate/.vnc
+mkdir -p /home/debian-mate/.config/tigervnc
 
 # Create VNC password file (default 1234567890)
-printf "1234567890" | vncpasswd -f > /home/debian-mate/.vnc/passwd
-chmod 600 /home/debian-mate/.vnc/passwd
+printf "1234567890" | vncpasswd -f > /home/debian-mate/.config/tigervnc/passwd
+chmod 600 /home/debian-mate/.config/tigervnc/passwd
 
 # Create VNC startup script
 echo '#!/bin/sh
 xrdb $HOME/.Xresources
 export PULSE_SERVER=127.0.0.1
 export DISPLAY=:0
-dbus-launch --exit-with-session mate-session' > /home/debian-mate/.vnc/xstartup
+dbus-launch --exit-with-session mate-session' > /home/debian-mate/.config/tigervnc/xstartup
 
 # Create script for starting VNC server
 echo '#!/bin/sh
@@ -49,7 +49,7 @@ echo '#!/bin/sh
 export USER=debian-mate
 export HOME=/home/debian-mate
 vncserver -kill :0
-rm -rf /home/debian-mate/.vnc/localhost:0.pid
+rm -rf /home/debian-mate/.config/tigervnc/localhost:0.pid
 rm -rf /tmp/.X0-lock
 rm -rf /tmp/.X11-unix/X0' > /usr/local/bin/stopvnc
 
@@ -64,7 +64,7 @@ chmod +x startvnc
 chmod +x stopvnc
 chmod +x restartvnc
 cd
-chmod +x /home/debian-mate/.vnc/xstartup
+chmod +x /home/debian-mate/.config/tigervnc/xstartup
 
 
 

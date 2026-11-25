@@ -13,11 +13,11 @@ sudo useradd -m arch-cinnamon && echo 'arch-cinnamon:123' | chpasswd && echo 'ar
 
 # Setup VNC server
 # Create VNC configuration directory
-mkdir -p /home/arch-cinnamon/.vnc
+mkdir -p /home/arch-cinnamon/.config/tigervnc
 
 # Create VNC password file (default 1234567890)
-printf "1234567890" | vncpasswd -f > /home/arch-cinnamon/.vnc/passwd
-chmod 600 /home/arch-cinnamon/.vnc/passwd
+printf "1234567890" | vncpasswd -f > /home/arch-cinnamon/.config/tigervnc/passwd
+chmod 600 /home/arch-cinnamon/.config/tigervnc/passwd
 
 # Create script for starting VNC server
 echo "#!/bin/sh
@@ -26,7 +26,7 @@ export HOME=/home/arch-cinnamon
 export DISPLAY=:0
 export PULSE_SERVER=127.0.0.1
 dbus-launch --exit-with-session cinnamon-session &
-Xvnc -rfbauth /home/arch-cinnamon/.vnc/passwd -localhost no :0 &
+Xvnc -rfbauth /home/arch-cinnamon/.config/tigervnc/passwd -localhost no :0 &
 echo 'VNC server address: 127.0.0.1:5900 Password: 1234567890'" > /usr/local/bin/startvnc
 
 # Create script for stopping VNC server
@@ -47,4 +47,4 @@ chmod +x startvnc
 chmod +x stopvnc
 chmod +x restartvnc
 cd
-chmod +x /home/arch-cinnamon/.vnc/xstartup
+chmod +x /home/arch-cinnamon/.config/tigervnc/xstartup

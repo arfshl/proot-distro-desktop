@@ -11,18 +11,18 @@ sudo adduser --disabled-password --gecos "trisquel-lxqt" trisquel-lxqt && echo '
 
 # Setup VNC server
 # Create VNC configuration directory
-mkdir -p /home/trisquel-lxqt/.vnc
+mkdir -p /home/trisquel-lxqt/.config/tigervnc
 
 # Create VNC password file (default 1234567890)
-printf "1234567890" | vncpasswd -f > /home/trisquel-lxqt/.vnc/passwd
-chmod 600 /home/trisquel-lxqt/.vnc/passwd
+printf "1234567890" | vncpasswd -f > /home/trisquel-lxqt/.config/tigervnc/passwd
+chmod 600 /home/trisquel-lxqt/.config/tigervnc/passwd
 
 # Create VNC startup script
 echo '#!/bin/sh
 xrdb $HOME/.Xresources
 export PULSE_SERVER=127.0.0.1
 export DISPLAY=:0
-dbus-launch --exit-with-session startlxqt' > /home/trisquel-lxqt/.vnc/xstartup
+dbus-launch --exit-with-session startlxqt' > /home/trisquel-lxqt/.config/tigervnc/xstartup
 
 # Create script for starting VNC server
 echo "#!/bin/sh
@@ -36,7 +36,7 @@ echo '#!/bin/sh
 export USER=trisquel-lxqt
 export HOME=/home/trisquel-lxqt
 vncserver -kill :0
-rm -rf /home/trisquel-lxqt/.vnc/localhost:0.pid
+rm -rf /home/trisquel-lxqt/.config/tigervnc/localhost:0.pid
 rm -rf /tmp/.X0-lock
 rm -rf /tmp/.X11-unix/X0' > /usr/local/bin/stopvnc
 
@@ -51,7 +51,7 @@ chmod +x startvnc
 chmod +x stopvnc
 chmod +x restartvnc
 cd
-chmod +x /home/trisquel-lxqt/.vnc/xstartup
+chmod +x /home/trisquel-lxqt/.config/tigervnc/xstartup
 
 
 

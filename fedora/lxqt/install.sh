@@ -21,11 +21,11 @@ useradd -m fedora-lxqt && echo 'fedora-lxqt:123' | chpasswd && echo 'fedora-lxqt
 
 # Setup VNC server
 # Create VNC configuration directory
-mkdir -p /home/fedora-lxqt/.vnc
+mkdir -p /home/fedora-lxqt/.config/tigervnc
 
 # Create VNC password file (default 1234567890)
-printf "1234567890" | vncpasswd -f > /home/fedora-lxqt/.vnc/passwd
-chmod 600 /home/fedora-lxqt/.vnc/passwd
+printf "1234567890" | vncpasswd -f > /home/fedora-lxqt/.config/tigervnc/passwd
+chmod 600 /home/fedora-lxqt/.config/tigervnc/passwd
 
 # Create script for starting VNC server
 echo "#!/bin/sh
@@ -34,7 +34,7 @@ export HOME=/home/fedora-lxqt
 export DISPLAY=:0
 export PULSE_SERVER=127.0.0.1
 dbus-launch --exit-with-session startlxqt &
-Xvnc -rfbauth /home/fedora-lxqt/.vnc/passwd -localhost no :0 &
+Xvnc -rfbauth /home/fedora-lxqt/.config/tigervnc/passwd -localhost no :0 &
 echo 'VNC server address: 127.0.0.1:5900 Password: 1234567890'" > /usr/local/bin/startvnc
 
 # Create script for stopping VNC server
@@ -55,4 +55,4 @@ chmod +x startvnc
 chmod +x stopvnc
 chmod +x restartvnc
 cd
-chmod +x /home/fedora-lxqt/.vnc/xstartup
+chmod +x /home/fedora-lxqt/.config/tigervnc/xstartup

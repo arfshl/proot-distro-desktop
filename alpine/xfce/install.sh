@@ -8,11 +8,11 @@ sudo adduser --disabled-password --gecos "alpine-xfce" alpine-xfce && echo 'alpi
 
 # Setup VNC server
 # Create VNC configuration directory
-mkdir -p /home/alpine-xfce/.vnc
+mkdir -p /home/alpine-xfce/.config/tigervnc
 
 # Create VNC password file (default 1234567890)
-printf "1234567890" | vncpasswd -f > /home/alpine-xfce/.vnc/passwd
-chmod 600 /home/alpine-xfce/.vnc/passwd
+printf "1234567890" | vncpasswd -f > /home/alpine-xfce/.config/tigervnc/passwd
+chmod 600 /home/alpine-xfce/.config/tigervnc/passwd
 
 # Create script for starting VNC server
 echo "#!/bin/sh
@@ -21,7 +21,7 @@ export HOME=/home/alpine-xfce
 export DISPLAY=:0
 export PULSE_SERVER=127.0.0.1
 dbus-launch --exit-with-session startxfce4 &
-Xvnc -rfbauth  /home/alpine-xfce/.vnc/passwd -localhost no :0 &
+Xvnc -rfbauth  /home/alpine-xfce/.config/tigervnc/passwd -localhost no :0 &
 echo 'VNC server address: 127.0.0.1:5900 Password: 1234567890'" > /usr/local/bin/startvnc
 
 # Create script for stopping VNC server
@@ -42,4 +42,4 @@ chmod +x startvnc
 chmod +x stopvnc
 chmod +x restartvnc
 cd
-chmod +x /home/alpine-xfce/.vnc/xstartup
+chmod +x /home/alpine-xfce/.config/tigervnc/xstartup

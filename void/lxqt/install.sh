@@ -9,11 +9,11 @@ sudo useradd -m void-lxqt && echo 'void-lxqt:123' | chpasswd && echo 'void-lxqt 
 
 # Setup VNC server
 # Create VNC configuration directory
-mkdir -p /home/void-lxqt/.vnc
+mkdir -p /home/void-lxqt/.config/tigervnc
 
 # Create VNC password file (default 1234567890)
-printf "1234567890" | vncpasswd -f > /home/void-lxqt/.vnc/passwd
-chmod 600 /home/void-lxqt/.vnc/passwd
+printf "1234567890" | vncpasswd -f > /home/void-lxqt/.config/tigervnc/passwd
+chmod 600 /home/void-lxqt/.config/tigervnc/passwd
 
 # Create script for starting VNC server
 echo "#!/bin/sh
@@ -22,7 +22,7 @@ export HOME=/home/void-lxqt
 export DISPLAY=:0
 export PULSE_SERVER=127.0.0.1
 dbus-launch --exit-with-session startlxqt &
-Xvnc -rfbauth /home/void-lxqt/.vnc/passwd -localhost no :0 &
+Xvnc -rfbauth /home/void-lxqt/.config/tigervnc/passwd -localhost no :0 &
 echo 'VNC server address: 127.0.0.1:5900 Password: 1234567890'" > /usr/local/bin/startvnc
 
 # Create script for stopping VNC server
@@ -47,4 +47,4 @@ chmod +x startvnc
 chmod +x stopvnc
 chmod +x restartvnc
 cd
-chmod +x /home/void-lxqt/.vnc/xstartup
+chmod +x /home/void-lxqt/.config/tigervnc/xstartup

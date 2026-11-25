@@ -8,11 +8,11 @@ sudo adduser --disabled-password --gecos "alpine-mate" alpine-mate && echo 'alpi
 
 # Setup VNC server
 # Create VNC configuration directory
-mkdir -p /home/alpine-mate/.vnc
+mkdir -p /home/alpine-mate/.config/tigervnc
 
 # Create VNC password file (default 1234567890)
-printf "1234567890" | vncpasswd -f > /home/alpine-mate/.vnc/passwd
-chmod 600 /home/alpine-mate/.vnc/passwd
+printf "1234567890" | vncpasswd -f > /home/alpine-mate/.config/tigervnc/passwd
+chmod 600 /home/alpine-mate/.config/tigervnc/passwd
 
 # Create script for starting VNC server
 echo "#!/bin/sh
@@ -20,7 +20,7 @@ export USER=alpine-lxqt
 export HOME=/home/alpine-mate
 export DISPLAY=:0
 export PULSE_SERVER=127.0.0.1
-Xvnc -rfbauth /home/alpine-mate/.vnc/passwd -localhost no :0 &
+Xvnc -rfbauth /home/alpine-mate/.config/tigervnc/passwd -localhost no :0 &
 dbus-launch --exit-with-session mate-session &
 echo 'VNC server address: 127.0.0.1:5900 Password: 1234567890'" > /usr/local/bin/startvnc
 
@@ -42,4 +42,4 @@ chmod +x startvnc
 chmod +x stopvnc
 chmod +x restartvnc
 cd
-chmod +x /home/alpine-mate/.vnc/xstartup
+chmod +x /home/alpine-mate/.config/tigervnc/xstartup

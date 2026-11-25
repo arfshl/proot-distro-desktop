@@ -19,11 +19,11 @@ sudo useradd -m opensuse-xfce && echo 'opensuse-xfce:123' | chpasswd && echo 'op
 
 # Setup VNC server
 # Create VNC configuration directory
-mkdir -p /home/opensuse-xfce/.vnc
+mkdir -p /home/opensuse-xfce/.config/tigervnc
 
 # Create VNC password file (default 1234567890)
-printf "1234567890" | vncpasswd -f > /home/opensuse-xfce/.vnc/passwd
-chmod 600 /home/opensuse-xfce/.vnc/passwd
+printf "1234567890" | vncpasswd -f > /home/opensuse-xfce/.config/tigervnc/passwd
+chmod 600 /home/opensuse-xfce/.config/tigervnc/passwd
 
 # Create script for starting VNC server
 echo "#!/bin/sh
@@ -32,7 +32,7 @@ export HOME=/home/opensuse-xfce
 export DISPLAY=:0
 export PULSE_SERVER=127.0.0.1
 dbus-launch --exit-with-session startxfce4 &
-Xvnc -rfbauth  /home/opensuse-xfce/.vnc/passwd -localhost no :0 &
+Xvnc -rfbauth  /home/opensuse-xfce/.config/tigervnc/passwd -localhost no :0 &
 echo 'VNC server address: 127.0.0.1:5900 Password: 1234567890'" > /usr/local/bin/startvnc
 
 # Create script for stopping VNC server
@@ -53,4 +53,4 @@ chmod +x startvnc
 chmod +x stopvnc
 chmod +x restartvnc
 cd
-# chmod +x /home/opensuse-xfce/.vnc/xstartup
+# chmod +x /home/opensuse-xfce/.config/tigervnc/xstartup

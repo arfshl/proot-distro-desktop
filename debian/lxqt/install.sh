@@ -24,18 +24,18 @@ sudo adduser --disabled-password --gecos "debian-lxqt" debian-lxqt && echo 'debi
 
 # Setup VNC server
 # Create VNC configuration directory
-mkdir -p /home/debian-lxqt/.vnc
+mkdir -p /home/debian-lxqt/.config/tigervnc
 
 # Create VNC password file (default 1234567890)
-printf "1234567890" | vncpasswd -f > /home/debian-lxqt/.vnc/passwd
-chmod 600 /home/debian-lxqt/.vnc/passwd
+printf "1234567890" | vncpasswd -f > /home/debian-lxqt/.config/tigervnc/passwd
+chmod 600 /home/debian-lxqt/.config/tigervnc/passwd
 
 # Create VNC startup script
 echo '#!/bin/sh
 xrdb $HOME/.Xresources
 export PULSE_SERVER=127.0.0.1
 export DISPLAY=:0
-dbus-launch --exit-with-session startlxqt' > /home/debian-lxqt/.vnc/xstartup
+dbus-launch --exit-with-session startlxqt' > /home/debian-lxqt/.config/tigervnc/xstartup
 
 # Create script for starting VNC server
 echo '#!/bin/sh
@@ -49,7 +49,7 @@ echo '#!/bin/sh
 export USER=debian-lxqt
 export HOME=/home/debian-lxqt
 vncserver -kill :0
-rm -rf /home/debian-lxqt/.vnc/localhost:0.pid
+rm -rf /home/debian-lxqt/.config/tigervnc/localhost:0.pid
 rm -rf /tmp/.X0-lock
 rm -rf /tmp/.X11-unix/X0' > /usr/local/bin/stopvnc
 
@@ -64,7 +64,7 @@ chmod +x startvnc
 chmod +x stopvnc
 chmod +x restartvnc
 cd
-chmod +x /home/debian-lxqt/.vnc/xstartup
+chmod +x /home/debian-lxqt/.config/tigervnc/xstartup
 
 
 

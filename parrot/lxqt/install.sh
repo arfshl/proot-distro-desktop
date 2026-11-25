@@ -24,18 +24,18 @@ sudo adduser --disabled-password --gecos "parrot-lxqt" parrot-lxqt && echo 'parr
 
 # Setup VNC server
 # Create VNC configuration directory
-mkdir -p /home/parrot-lxqt/.vnc
+mkdir -p /home/parrot-lxqt/.config/tigervnc
 
 # Create VNC password file (default 1234567890)
-printf "1234567890" | vncpasswd -f > /home/parrot-lxqt/.vnc/passwd
-chmod 600 /home/parrot-lxqt/.vnc/passwd
+printf "1234567890" | vncpasswd -f > /home/parrot-lxqt/.config/tigervnc/passwd
+chmod 600 /home/parrot-lxqt/.config/tigervnc/passwd
 
 # Create VNC startup script
 echo '#!/bin/sh
 xrdb $HOME/.Xresources
 export PULSE_SERVER=127.0.0.1
 export DISPLAY=:0
-dbus-launch --exit-with-session startlxqt' > /home/parrot-lxqt/.vnc/xstartup
+dbus-launch --exit-with-session startlxqt' > /home/parrot-lxqt/.config/tigervnc/xstartup
 
 # Create script for starting VNC server
 echo '#!/bin/sh
@@ -49,7 +49,7 @@ echo '#!/bin/sh
 export USER=parrot-lxqt
 export HOME=/home/parrot-lxqt
 vncserver -kill :0
-rm -rf /home/parrot-lxqt/.vnc/localhost:0.pid
+rm -rf /home/parrot-lxqt/.config/tigervnc/localhost:0.pid
 rm -rf /tmp/.X0-lock
 rm -rf /tmp/.X11-unix/X0' > /usr/local/bin/stopvnc
 
@@ -64,7 +64,7 @@ chmod +x startvnc
 chmod +x stopvnc
 chmod +x restartvnc
 cd
-chmod +x /home/parrot-lxqt/.vnc/xstartup
+chmod +x /home/parrot-lxqt/.config/tigervnc/xstartup
 
 
 

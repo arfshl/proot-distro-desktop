@@ -23,18 +23,18 @@ sudo adduser --disabled-password --gecos "kali-lxde" kali-lxde && echo 'kali-lxd
 
 # Setup VNC server
 # Create VNC configuration directory
-mkdir -p /home/kali-lxde/.vnc
+mkdir -p /home/kali-lxde/.config/tigervnc
 
 # Create VNC password file (default 1234567890)
-printf "1234567890" | vncpasswd -f > /home/kali-lxde/.vnc/passwd
-chmod 600 /home/kali-lxde/.vnc/passwd
+printf "1234567890" | vncpasswd -f > /home/kali-lxde/.config/tigervnc/passwd
+chmod 600 /home/kali-lxde/.config/tigervnc/passwd
 
 # Create VNC startup script
 echo '#!/bin/sh
 xrdb $HOME/.Xresources
 export PULSE_SERVER=127.0.0.1
 export DISPLAY=:0
-dbus-launch --exit-with-session startlxde' > /home/kali-lxde/.vnc/xstartup
+dbus-launch --exit-with-session startlxde' > /home/kali-lxde/.config/tigervnc/xstartup
 
 # Create script for starting VNC server
 echo '#!/bin/sh
@@ -48,7 +48,7 @@ echo '#!/bin/sh
 export USER=kali-lxde
 export HOME=/home/kali-lxde
 vncserver -kill :0
-rm -rf /home/kali-lxde/.vnc/localhost:0.pid
+rm -rf /home/kali-lxde/.config/tigervnc/localhost:0.pid
 rm -rf /tmp/.X0-lock
 rm -rf /tmp/.X11-unix/X0' > /usr/local/bin/stopvnc
 
@@ -63,4 +63,4 @@ chmod +x startvnc
 chmod +x stopvnc
 chmod +x restartvnc
 cd
-chmod +x /home/kali-lxde/.vnc/xstartup
+chmod +x /home/kali-lxde/.config/tigervnc/xstartup

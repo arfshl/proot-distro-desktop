@@ -21,11 +21,11 @@ useradd -m fedora-mate && echo 'fedora-mate:123' | chpasswd && echo 'fedora-mate
 
 # Setup VNC server
 # Create VNC configuration directory
-mkdir -p /home/fedora-mate/.vnc
+mkdir -p /home/fedora-mate/.config/tigervnc
 
 # Create VNC password file (default 1234567890)
-printf "1234567890" | vncpasswd -f > /home/fedora-mate/.vnc/passwd
-chmod 600 /home/fedora-mate/.vnc/passwd
+printf "1234567890" | vncpasswd -f > /home/fedora-mate/.config/tigervnc/passwd
+chmod 600 /home/fedora-mate/.config/tigervnc/passwd
 
 # Create script for starting VNC server
 echo "#!/bin/sh
@@ -33,7 +33,7 @@ export USER=fedora-lxqt
 export HOME=/home/fedora-mate
 export DISPLAY=:0
 export PULSE_SERVER=127.0.0.1
-Xvnc -rfbauth /home/fedora-mate/.vnc/passwd -localhost no :0 &
+Xvnc -rfbauth /home/fedora-mate/.config/tigervnc/passwd -localhost no :0 &
 dbus-launch --exit-with-session mate-session &
 echo 'VNC server address: 127.0.0.1:5900 Password: 1234567890'" > /usr/local/bin/startvnc
 
@@ -55,4 +55,4 @@ chmod +x startvnc
 chmod +x stopvnc
 chmod +x restartvnc
 cd
-chmod +x /home/fedora-mate/.vnc/xstartup
+chmod +x /home/fedora-mate/.config/tigervnc/xstartup
