@@ -58,6 +58,12 @@ apt remove proot-distro termux-x11 pulseaudio vulkan-loader-android mesa-zink vi
 Replace [distro aliases] with distro alias you're using, available on installation page
 ```
 
+## Common issues
+
+- [VNC stopped after closing termux, or Process completed (signal 9)](https://github.com/arfshl/proot-distro-desktop/issues/1#issuecomment-2734748037)
+
+- [`/system/lib64/libskcodec.so` not found](https://github.com/arfshl/proot-distro-desktop/issues/4#issuecomment-7145180894)
+
 ## Chromium-based browser installer
 [![Readme Card](https://github-readme-stats-fast.vercel.app/api/pin/?username=arfshl&repo=prootdistro-chromium-installer&theme=transparent)](https://github.com/arfshl/prootdistro-chromium-installer)
 
