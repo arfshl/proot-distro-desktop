@@ -1,10 +1,9 @@
 # PRoot Distro Desktop
 Script to install desktop environment for PRoot Distro.
 
-- China mainland user who can't access main docker registry goes [here.](https://github.com/arfshl/pd-desktop-cn)
-- Fork of [andronixapp/andronixorigin](https://github.com/andronixapp/andronixorigin) with more up-to-date distros [here](https://github.com/arfshl/termux-proot-script)
-- Support for android 5/6 without proot-distro is [here.](https://github.com/arfshl/termux21-proot-script)
-- Bare-metal Termux desktop without proot-distro is [here.](https://github.com/arfshl/termux-desktop)
+- [Support for android 5/6 without proot-distro](https://github.com/arfshl/termux21-proot-script)
+- [Bare-metal Termux desktop without proot-distro is](https://github.com/arfshl/termux-desktop)
+- [Chromium-based browser installer for proot-distro distribution](https://github.com/arfshl/prootdistro-chromium-installer)
 
 Supported Desktop Environment:
 
@@ -85,15 +84,6 @@ Run this command on Termux shell and add it to `$PREFIX/etc/bash.bashrc`
 ```
 export LD_PRELOAD=/system/lib64/libskcodec.so
 ```
-
-## Chromium-based browser installer
-[![Readme Card](https://github-readme-stats-fast.vercel.app/api/pin/?username=arfshl&repo=prootdistro-chromium-installer&theme=transparent)](https://github.com/arfshl/prootdistro-chromium-installer)
-
-## We also have Native Termux desktop version without proot-distro here!
-[![Readme Card](https://github-readme-stats-fast.vercel.app/api/pin/?username=arfshl&repo=termux-desktop&theme=transparent)](https://github.com/arfshl/termux-desktop)
-
-## Android 5/6 Termux21 proot script
-[![Readme Card](https://github-readme-stats-fast.vercel.app/api/pin/?username=arfshl&repo=termux21-proot&theme=transparent)](https://github.com/arfshl/termux21-proot)
 
 # Credits
 
