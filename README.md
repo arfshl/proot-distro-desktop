@@ -62,7 +62,29 @@ Replace [distro aliases] with distro alias you're using, available on installati
 
 - [VNC stopped after closing termux, or Process completed (signal 9)](https://github.com/arfshl/proot-distro-desktop/issues/1#issuecomment-2734748037)
 
-- [`/system/lib64/libskcodec.so` not found](https://github.com/arfshl/proot-distro-desktop/issues/4#issuecomment-7145180894)
+- Audio Fix on Android 8+
+
+Try to change audio backend from opensles to aaudio:
+```
+sed -i 's/module-sles-sink/module-aaudio-sink/g' $PREFIX/etc/pulse/default.pa
+```
+And then restart pulseaudio:
+```
+pulseaudio --kill
+pulseaudio --start --load="module-native-protocol-tcp auth-ip-acl=127.0.0.1 auth-anonymous=1" --exit-idle-time=-1
+```
+Revert config to opensles, then restart pulseaudio again:
+```
+sed -i 's/module-aaudio-sink/module-sles-sink/g' $PREFIX/etc/pulse/default.pa
+```
+
+- Audio fix on OneUI 6.1+ (older method)
+
+Run this command on Termux shell and add it to `$PREFIX/etc/bash.bashrc`
+
+```
+export LD_PRELOAD=/system/lib64/libskcodec.so
+```
 
 ## Chromium-based browser installer
 [![Readme Card](https://github-readme-stats-fast.vercel.app/api/pin/?username=arfshl&repo=prootdistro-chromium-installer&theme=transparent)](https://github.com/arfshl/prootdistro-chromium-installer)
@@ -79,6 +101,6 @@ Replace [distro aliases] with distro alias you're using, available on installati
 
 [linuxmasterdroid/termux-desktops](https://github.com/LinuxDroidMaster/Termux-Desktops) Pulseaudio and Termux:X11 startup mechanism, Licensed under GPLv3.
 
-Pulseaudio fix for One UI, [Issue #19623 on termux-packages](https://github.com/termux/termux-packages/issues/19623)
+Pulseaudio fix for OneUI 6.1+, [Issue #19623 on termux-packages](https://github.com/termux/termux-packages/issues/19623)
 
 [elementary-xfce-icon-theme fix](https://github.com/Willie169/fix-elementary-xfce-icon-theme)

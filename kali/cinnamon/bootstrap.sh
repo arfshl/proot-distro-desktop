@@ -21,14 +21,12 @@ proot-distro login kali-cinnamon -- /bin/sh -c 'wget https://raw.githubuserconte
 
 # for CLI session
 echo '#!/bin/sh
-LD_PRELOAD=/system/lib64/libskcodec.so
 pulseaudio --start --load="module-native-protocol-tcp auth-ip-acl=127.0.0.1 auth-anonymous=1" --exit-idle-time=-1
 proot-distro login kali-cinnamon --user kali-cinnamon' > /data/data/com.termux/files/usr/bin/kali-cinnamon
 
 # for X11 session
 cat <<'EOF' > /data/data/com.termux/files/usr/bin/kali-cinnamon-x11
 #!/usr/bin/env bash
-LD_PRELOAD=/system/lib64/libskcodec.so
 pulseaudio --start --load="module-native-protocol-tcp auth-ip-acl=127.0.0.1 auth-anonymous=1" --exit-idle-time=-1
 export XDG_RUNTIME_DIR=${TMPDIR}
 kill -9 $(pgrep -f "termux.x11") 2>/dev/null
