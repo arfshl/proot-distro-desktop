@@ -1,10 +1,6 @@
 # PRoot Distro Desktop
 Script to install desktop environment for PRoot Distro.
 
-- [Support for android 5/6 without proot-distro](https://github.com/arfshl/termux21-proot-script)
-- [Bare-metal Termux desktop without proot-distro is](https://github.com/arfshl/termux-desktop)
-- [Chromium-based browser installer for proot-distro distribution](https://github.com/arfshl/prootdistro-chromium-installer)
-
 Supported Desktop Environment:
 
 - XFCE, MATE, LXQt, LXDE (stable and worked well)
@@ -34,6 +30,12 @@ Supported Desktop Environment:
 | [Ubuntu Regular Release](https://github.com/arfshl/proot-distro-desktop/tree/main/ubuntu) | XFCE LXQt MATE LXDE Cinnamon KDE | `arm` `aarch64` `x86_64` | `ubuntu:rolling` |
 | [Ubuntu LTS](https://github.com/arfshl/proot-distro-desktop/tree/main/ubuntu-lts) (Recommended for beginners) |  XFCE LXQt MATE LXDE Cinnamon KDE | `arm` `aarch64` `x86_64` | `ubuntu:latest` |
 | [Void Linux musl libc](https://github.com/arfshl/proot-distro-desktop/tree/main/void) | XFCE LXQt MATE LXDE Cinnamon KDE | `arm` `aarch64` `x86_64` | `ghcr.io/void-linux/void-musl:latest` |
+
+## Additional Tools
+- [Support for android 5/6 without proot-distro](https://github.com/arfshl/termux21-proot-script)
+- [Bare-metal Termux desktop without proot-distro is](https://github.com/arfshl/termux-desktop)
+- [Chromium-based browser installer for proot-distro distribution](https://github.com/arfshl/prootdistro-chromium-installer)
+- [More Advanced Hardware Acceleration](https://github.com/LinuxDroidMaster/Termux-Desktops/blob/main/Documentation/HardwareAcceleration.md)
 
 ## Uninstalling
 ```
